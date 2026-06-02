@@ -1,0 +1,2 @@
+UPDATE auth.users SET email_confirmed_at = now() WHERE email = 'admin@drivingschool.com';
+INSERT INTO public.user_roles (user_id, role) SELECT id, 'admin'::app_role FROM auth.users WHERE email = 'admin@drivingschool.com' ON CONFLICT DO NOTHING;
